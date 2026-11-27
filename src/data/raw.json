@@ -535,7 +535,7 @@
    "country": "Guatemala",
    "region": "Western Highlands",
    "dur": "3 days / 2 nights",
-   "title": "Xela to Lake Atitlán",
+   "title": "Highlands to Lake Atitlán",
    "short": "Three days on foot from Xela through farm country, two nights in tents, ending on the shore of Lake Atitlán in San Pedro.",
    "intro": "A trek across the Guatemalan highlands: you leave Quetzaltenango (Xela) on foot, walk through farmland where families work the fields, sleep two nights in tents and come down to Lake Atitlán at San Pedro La Laguna.",
    "price": "300",
@@ -559,13 +559,14 @@
     ],
     [
      "Down to the lake",
-     "The last stretch down to Lake Atitlán, ending in San Pedro La Laguna."
+     "The last stretch down to Lake Atitlán, ending in San Pedro La Laguna. Your luggage is already waiting there."
     ]
    ],
    "inc": [
     "Local guide",
     "2 nights camping in tents",
-    "Meals on the trail"
+    "Meals on the trail",
+    "Luggage transfer to the lake"
    ],
    "exc": [
     "Transport to Xela (we can arrange it on request)",
