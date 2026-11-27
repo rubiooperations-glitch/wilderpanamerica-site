@@ -535,13 +535,13 @@
    "country": "Guatemala",
    "region": "Western Highlands",
    "dur": "3 days / 2 nights",
-   "title": "Highlands to Lake Atitlán",
-   "short": "On foot from Xela through Maya villages and cornfields, down to the shore of Lake Atitlán.",
-   "intro": "A classic trek through the highlands of Guatemala: three days on foot from Quetzaltenango (Xela), through Maya villages, ending at Lake Atitlán.",
+   "title": "Xela to Lake Atitlán",
+   "short": "Three days on foot from Xela through farm country, two nights in tents, ending on the shore of Lake Atitlán in San Pedro.",
+   "intro": "A trek across the Guatemalan highlands: you leave Quetzaltenango (Xela) on foot, walk through farmland where families work the fields, sleep two nights in tents and come down to Lake Atitlán at San Pedro La Laguna.",
    "price": "300",
    "level": "Moderate",
-   "start": "Xela",
-   "group": "2 to 8 people",
+   "start": "Xela (Quetzaltenango)",
+   "group": "Any size, private",
    "img": "highlands-to-lake-atit-1.jpg",
    "gallery": [
     "highlands-to-lake-atit-2.jpg",
@@ -551,26 +551,25 @@
    "days": [
     [
      "Leaving Xela",
-     "Start in Xela and walk into the highlands. Night in a village."
+     "Start in Quetzaltenango and walk out of the city into the highlands. Night in tents."
     ],
     [
-     "Maya villages",
-     "Through cornfields and villages, with views of the volcanoes."
+     "Farm country",
+     "A full day through farmland, past fields of corn and vegetables where families are at work. Night in tents."
     ],
     [
-     "Lake Atitlán",
-     "Down to Santa Catarina on the shore of Lake Atitlán. Your luggage goes ahead to Panajachel."
+     "Down to the lake",
+     "The last stretch down to Lake Atitlán, ending in San Pedro La Laguna."
     ]
    ],
    "inc": [
-    "Guide",
-    "2 nights' accommodation",
-    "All meals",
-    "Sleeping bag and mat",
-    "Luggage transfer to Panajachel"
+    "Local guide",
+    "2 nights camping in tents",
+    "Meals on the trail"
    ],
    "exc": [
-    "Transport to Xela",
+    "Transport to Xela (we can arrange it on request)",
+    "Accommodation at the lake",
     "Travel insurance (required)"
    ],
    "wild": 2
