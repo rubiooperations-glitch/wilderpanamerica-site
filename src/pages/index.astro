@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Bars from '../components/Bars.astro';
+import Roll from '../components/Roll.astro';
+import TripGrid from '../components/TripGrid.astro';
+import { bySlug, CHAPTERS, img, price, stretch, wa, brands, brandUrl, country } from '../data/site';
+const hero = img('cc-001-wd-waterval-vallei.jpg');
+const chapters = CHAPTERS.map((s) => bySlug[s]);
+const team = img('team-lustrum-beach.jpg');
+const group = img('team-lustrum-group.jpg');
+const start = img('cc-126-vc-hangbrug.jpg');
+const farm = img('cc-047-vc-ontbijt-homestay.jpg');
+const TRUST = [
+  ['Since 2016', 'Ten years of group trips through Latin America. We are not a booking site; we run the trips ourselves.'],
+  ['On the ground', 'Our team lives in Medellín. When something changes on the road, someone nearby picks up the phone.'],
+  ['Guides we know by name', 'Every guide, boat captain and host family on this site has worked with our groups before.'],
+  ['Our own lodge and cacao farm', 'Cascadia in the Cocorná valley is ours, and so is the farm where the chocolate comes from.'],
+  ['Private, never mixed', 'No strangers in your jeep. Only you and the people you bring, on the dates you pick.'],
+  ['Pay 30% to book', 'A secure payment link for the deposit, the rest 30 days before you leave. Clear terms, in writing.'],
+];
+const STEPS = [
+  ['Pick a trip and a date', 'Every trip is private: only you and the people you bring, on the dates you choose.'],
+  ['Message us on WhatsApp', 'A real person checks the date with our partners and sends you the price for your group.'],
+  ['Pay 30% and go', 'A secure payment link for the deposit. The rest is due 30 days before you leave.'],
+];
+---
+<Base preload={hero.src} wild={1}>
+  <section class="hero" data-hero data-wild="1" aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <img class="hero__img" data-hero-img src={hero.src} srcset={hero.srcset} sizes="100vw" width={hero.w} height={hero.h} alt="A waterfall dropping into the green canyon of Cocorná, Colombia" fetchpriority="high" data-critical />
+      <svg class="hero__mask" data-hero-mask width="100%" height="100%" aria-hidden="true">
+        <defs><mask id="word"><rect width="100%" height="100%" fill="#fff" /><text data-hero-word x="50%" y="50%" text-anchor="middle" dominant-baseline="central"><tspan data-w1>WIL</tspan><tspan data-w2>DER</tspan></text></mask></defs>
+        <rect width="100%" height="100%" fill="var(--c-bg)" mask="url(#word)" />
+      </svg>
+      <div class="hero__copy" data-hero-copy>
+        <h1 id="hero-title" class="hero__title"><span class="sr-only">Wilder Panamerica: </span>Short private trips into the wild parts of Colombia and Central America.</h1>
+        <p class="hero__sub">Two to five days with a local guide. You book the flights and the hostels. We take you further.</p>
+      </div>
+      <p class="hero__hint" data-hero-hint aria-hidden="true">Scroll to go in</p>
+    </div>
+  </section>
+
+  <section class="statement wrap" data-wild="1" aria-labelledby="st-title">
+    <h2 id="st-title" class="statement__lead" data-split="lines">The easy bits are yours. The wild ones are ours.</h2>
+    <div class="statement__cols">
+      <p data-reveal="up">Buses, hostels, Cartagena's old town, the coffee tour everyone does. You can book those in five minutes, and you should.</p>
+      <p data-reveal="up" data-delay="0.1">A night with a farming family at the bottom of a canyon. A boat through the San Blas islands into Panama. A volcano camp facing an eruption. Those take a guide, a call in Spanish and someone who has done it before. That is what we do.</p>
+    </div>
+  </section>
+
+  <section class="chapters" aria-labelledby="ch-title">
+    <header class="chapters__head wrap"><h2 id="ch-title" data-split="lines">From mild to wild</h2><p data-reveal="fade">Six of our seventeen trips, in order of how far off the beaten track they go. Watch the meter.</p></header>
+    {chapters.map((t, i) => {
+      const im = img(t.img);
+      return (
+        <article class="ch" data-ch data-meter data-wild={t.wild} aria-labelledby={`ch-${t.slug}`}>
+          <div class="ch__frame" data-ch-frame>
+            <img class="ch__img" data-ch-img src={im.src} srcset={im.srcset} sizes="100vw" width={im.w} height={im.h} alt={`${t.name}, ${t.region}, ${t.country}`} loading="lazy" />
+            <div class="ch__body">
+              <p class="ch__where">{t.country}, {t.region}</p>
+              <h3 id={`ch-${t.slug}`} class="ch__title">{t.name}</h3>
+              <p class="ch__short">{t.short}</p>
+              <div class="ch__meta"><span>{t.len}</span><span>{price(t)}</span><Bars n={t.wild} /></div>
+              <a class="ch__link" href={`/trips/${t.slug}`}><Roll text="See the trip" /><span class="sr-only">: {t.name}</span></a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="all wrap" id="trips" data-wild="3" aria-labelledby="all-title">
+    <div class="all__head"><h2 id="all-title" data-split="lines">Eleven more ways in</h2><p data-reveal="fade">Six trips above, eleven more in four countries. Here are six of them, wildest first. The full list has filters for country, price and length.</p></div>
+    <TripGrid headingLevel="h3" exclude={CHAPTERS} limit={6} />
+    <a class="btn all__more" href="/trips">See all 17 trips</a>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="story__head wrap">
+      <h2 id="story-title" data-split="lines">Why we started</h2>
+    </div>
+    <div class="story__grid wrap">
+      <figure class="story__a"><img src={group.src.replace("-1600", "-800")} srcset={group.srcset} sizes="(max-width: 900px) 100vw, 60vw" width={group.w} height={group.h} alt="One of our groups at the start of a jungle hike in Colombia" loading="lazy" data-parallax="0.05" /></figure>
+      <div class="story__txt">
+        <p class="story__lead" data-reveal="up">We came to Latin America for trips like these, and stayed.</p>
+        <p data-reveal="up">Since 2016 we have taken group after group through Colombia and Central America with Lustrumfiesta. After every trip we heard the same thing: the best day was the one off the map. The canyon, the night with the farming family, the boat to Panama.</p>
+        <p data-reveal="up">Those days are hard to book on your own. They take a guide you trust, a call in Spanish and someone who knows the family at the end of the road. We already had all of that. Wilder Panamerica makes it bookable for anyone with a few spare days.</p>
+      </div>
+      <figure class="story__b"><img src={start.src.replace("-1600", "-800")} sizes="(max-width: 900px) 50vw, 25vw" width={start.w} height={start.h} alt="The hanging bridge on the way into the Valle de las Cascadas" loading="lazy" /></figure>
+      <figure class="story__c"><img src={farm.src.replace("-1600", "-800")} sizes="(max-width: 900px) 50vw, 25vw" width={farm.w} height={farm.h} alt="Breakfast with a farming family in the Cocorná valley" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="trust wrap" aria-labelledby="trust-title">
+    <h2 id="trust-title" data-split="lines">Why book with us</h2>
+    <ul class="trust__list">{TRUST.map(([a, b]) => <li data-reveal="up"><h3>{a}</h3><p>{b}</p></li>)}</ul>
+  </section>
+
+  <section class="how wrap" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" data-split="lines">How it works</h2>
+    <ol class="how__steps">{STEPS.map(([a, b]) => <li data-reveal="up"><h3>{a}</h3><p>{b}</p></li>)}</ol>
+    <div class="how__price" data-reveal="up">
+      <h3>Why the price says “group of 4”</h3>
+      <p>Every trip is private, so the guide, the boat and the 4x4 cost the same for two people or six. The more people you bring, the less each pays. Prices on this site are per person for a group of four; solo trips cost more. <a class="inline" href={wa('Hi, how much is a trip for my group?')}>Ask for your group’s price</a></p>
+    </div>
+  </section>
+
+  <section class="us" id="us" aria-labelledby="us-title">
+    <div class="us__img"><img src={team.src.replace("-1600", "-800")} srcset={team.srcset} sizes="(max-width: 900px) 100vw, 55vw" width={team.w} height={team.h} alt="Our team and travellers on a beach on the Colombian Caribbean coast" loading="lazy" data-parallax="0.06" /></div>
+    <div class="us__txt">
+      <h2 id="us-title" data-split="lines">One team, four companies</h2>
+      <p data-reveal="up">Wilder Panamerica is run by the people behind these companies. Same guides, same partners, same phone.</p>
+      <ul class="us__brands" data-reveal="up">{brands.map(([n, d]) => <li><a href={brandUrl[n]} rel="noopener"><Roll text={n} /></a><p>{d}</p></li>)}</ul>
+      <a class="btn" href={wa('Hi Wilder Panamerica, I have a question about a trip.')}>Ask us anything on WhatsApp</a>
+    </div>
+  </section>
+</Base>

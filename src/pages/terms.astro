@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { terms } from '../data/site';
+---
+<Base title="Terms and cancellation" description="Booking terms, payments and cancellation policy of Wilder Panamerica.">
+  <div class="legal wrap">
+    <article class="legal__body"><h1>Terms and cancellation</h1>
+      {terms.map(([h, ps], i) => <section id={`s${i + 1}`}><h2>{h}</h2>{ps.map((p) => p === 'TABLE' ? (
+        <table class="legal__table"><thead><tr><th scope="col">When you cancel</th><th scope="col">Fee</th></tr></thead><tbody>
+          <tr><td>46 days or more before departure</td><td>10%</td></tr>
+          <tr><td>45 to 30 days (the deposit)</td><td>30%</td></tr>
+          <tr><td>29 to 15 days</td><td>50%</td></tr>
+          <tr><td>14 days or less, or no-show</td><td>100%</td></tr>
+        </tbody></table>) : <p set:html={p} />)}</section>)}
+    </article>
+    <nav class="legal__toc" aria-label="On this page"><p>On this page</p><ol>{terms.map(([h], i) => <li><a href={`#s${i + 1}`}>{h.replace(/^\d+\.\s*/, '')}</a></li>)}</ol></nav>
+  </div>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+import Roll from './Roll.astro';
+import { wa } from '../data/site';
+const p = Astro.url.pathname;
+const cur = (h: string) => (p.startsWith(h) ? 'page' : undefined);
+---
+<header class="hdr" transition:persist="hdr">
+  <Logo id="lg-h" />
+  <nav class="hdr__nav" aria-label="Main">
+    <a href="/trips" aria-current={cur('/trips')}><Roll text="All trips" /></a>
+    <a href="/#how"><Roll text="How it works" /></a>
+    <a href="/#us"><Roll text="Who we are" /></a>
+  </nav>
+  <a class="btn btn--flood hdr__cta" href={wa('Hi Wilder Panamerica, I would like to plan a trip.')}><span>Plan on WhatsApp</span></a>
+  <button class="hdr__menu" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menu">
+      <a href="/">Home</a><a href="/trips">All trips</a><a href="/#how">How it works</a><a href="/#us">Who we are</a>
+      <a href={wa('Hi Wilder Panamerica, I would like to plan a trip.')}>WhatsApp us</a>
+    </nav>
+  </div>
+</header>
+<div class="meter" aria-hidden="true" transition:persist="meter">
+  <span class="meter__lbl">Wildness</span><span class="meter__val" data-meter-val>1.0</span>
+  <span class="meter__bar"><i data-meter-bar></i></span>
+</div>

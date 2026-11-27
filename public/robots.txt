@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wilderpanamerica.com/sitemap-index.xml

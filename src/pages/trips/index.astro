@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import TripGrid from '../../components/TripGrid.astro';
+import { trips, base } from '../../data/site';
+const num = (p: string | null) => (p ? parseInt(p.replace(/,/g, ''), 10) : 99999);
+const first = [...trips].sort((a, b) => b.wild - a.wild || num(a.price) - num(b.price))[0];
+const fb = `/img/${base(first.img)}`;
+---
+<Base preload={`${fb}-c800.webp`} preloadSet={`${fb}-c480.webp 480w, ${fb}-c800.webp 800w`} preloadSizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 46vw, 30vw" title="All trips" description="Seventeen private trips of two to five days in Colombia, Guatemala, Nicaragua and Panama, rated from mild to wild." wild={3}>
+  <section class="phead wrap">
+    <h1>All trips</h1>
+    <p>Seventeen trips in four countries. Each one is private and runs on your dates. The bars show how far off the beaten track it goes.</p>
+  </section>
+  <section class="wrap all all--page"><TripGrid headingLevel="h2" /></section>
+</Base>

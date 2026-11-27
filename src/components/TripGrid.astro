@@ -1,0 +1,58 @@
+---
+import Bars from './Bars.astro';
+import Roll from './Roll.astro';
+import { trips, COUNTRIES, country, base, stretch } from '../data/site';
+const { headingLevel = 'h3', exclude = [] as string[], limit = 0 } = Astro.props;
+const compact = limit > 0;
+const H = headingLevel;
+const num = (p: string | null) => (p ? parseInt(p.replace(/,/g, ''), 10) : 99999);
+const days = (d: string) => parseInt(d, 10) || 0;
+const all = [...trips].sort((a, b) => b.wild - a.wild || num(a.price) - num(b.price));
+const list = compact ? all.filter((t) => !exclude.includes(t.slug)).slice(0, limit) : all;
+const counts = Object.fromEntries(COUNTRIES.map((c) => [c, trips.filter((t) => country(t) === c).length]));
+---
+<div class="tg" data-tg={compact ? undefined : ""}>
+  {!compact && <><div class="tg__bar">
+    <div class="tg__filters" role="group" aria-label="Filter by country">
+      <button type="button" class="tg__chip" data-tg-filter="all" aria-pressed="true">All <span>{trips.length}</span></button>
+      {COUNTRIES.map((c) => <button type="button" class="tg__chip" data-tg-filter={c} aria-pressed="false">{c} <span>{counts[c]}</span></button>)}
+    </div>
+    <label class="tg__sort">Sort
+      <select data-tg-sort>
+        <option value="wild">Wildest first</option>
+        <option value="price">Lowest price</option>
+        <option value="days">Shortest first</option>
+      </select>
+    </label>
+  </div>
+  <p class="tg__count" aria-live="polite" data-tg-count>Showing all {trips.length} trips</p></>}
+  <ul class="tg__grid" data-tg-grid>
+    {list.map((t, i) => {
+      return (
+        <li class="tc" data-country={country(t)} data-wild={t.wild} data-price={num(t.price)} data-days={days(t.dur)}>
+          <a class="tc__link" href={`/trips/${t.slug}`}>
+            <div class="tc__media">
+              <img src={`/img/${base(t.img)}-c800.webp`} srcset={`/img/${base(t.img)}-c480.webp 480w, /img/${base(t.img)}-c800.webp 800w`} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1100px) 46vw, 30vw" width="800" height="600" alt={`${t.name}, ${t.region}`} loading={!compact && i < 3 ? "eager" : "lazy"} fetchpriority={!compact && i === 0 ? "high" : undefined} />
+              <span class="tc__wild"><Bars n={t.wild} /><span>{t.wild}/5</span></span>
+            </div>
+            <div class="tc__body">
+              <p class="tc__where">{t.country} · {t.region}</p>
+              <H class="tc__title">{t.name}</H>
+              <p class="tc__short">{t.short}</p>
+              <dl class="tc__facts">
+                <div><dt>Length</dt><dd>{t.dur}</dd></div>
+                <div><dt>Level</dt><dd>{t.level}</dd></div>
+                <div><dt>Starts in</dt><dd>{t.start}</dd></div>
+                <div><dt>Group</dt><dd>{t.group}</dd></div>
+              </dl>
+              <div class="tc__foot">
+                <p class="tc__price">{t.price ? <><small>from</small> USD {t.price}<small> pp</small></> : 'Price on request'}</p>
+                <span class="tc__cta"><Roll text="See the trip" /></span>
+              </div>
+            </div>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</div>

@@ -1,0 +1,4 @@
+---
+const { n } = Astro.props;
+---
+<span class="bars" role="img" aria-label={`Wildness ${n} out of 5`}>{[0,1,2,3,4].map((i) => <i class={i < n ? 'on' : ''}></i>)}</span>
