@@ -495,3 +495,27 @@ html.scrolled .hdr::before { background: rgb(16 19 15 / 0.96); backdrop-filter: 
 .book__trust { list-style: none; padding: 0; margin: 1.2rem 0 1rem; display: grid; gap: 0.55rem; font-size: 0.95rem; line-height: 1.4; }
 .book__trust li { position: relative; padding-left: 1.5rem; }
 .book__trust li::before { content: ''; position: absolute; left: 0.1rem; top: 0.3em; width: 0.45rem; height: 0.8rem; border-right: 2px solid var(--c-accent); border-bottom: 2px solid var(--c-accent); rotate: 40deg; }
+
+/* ---------- voices: group number, reviews by source, people ---------- */
+.voices { position: relative; z-index: 2; background: var(--c-bg); padding-block: 0 clamp(5rem, 10vw, 8rem); }
+.voices__group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: end; padding-block: clamp(4rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--c-line); margin-bottom: clamp(3rem, 6vw, 5rem); }
+.voices__num { grid-column: 1 / span 6; font: 800 clamp(3rem, 1.5rem + 5vw, 6.5rem)/0.9 var(--f-display); font-stretch: 75%; letter-spacing: -0.03em; margin: 0; }
+.voices__from { grid-column: 7 / span 6; font-size: var(--t-m); line-height: 1.45; color: var(--c-muted); margin: 0; }
+.voices__from strong { color: var(--c-fg); font-weight: 600; }
+.ph { color: var(--c-accent); }
+.voices h2 { font-size: var(--t-xl); margin-bottom: 0.8rem; }
+.voices__note { color: var(--c-muted); max-width: 56ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.voices__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.rv { background: var(--c-bg2); padding: clamp(1.4rem, 2.5vw, 2rem); display: flex; flex-direction: column; gap: 0.9rem; border-top: 2px solid var(--c-accent); }
+.rv__stars { color: var(--c-accent); letter-spacing: 0.15em; margin: 0; }
+.rv__q { margin: 0; font-size: var(--t-m); line-height: 1.45; flex: 1; }
+.rv__who { font-weight: 700; margin: 0; }
+.rv__via { color: var(--c-muted); font-size: var(--t-s); margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.rv__badge { border: 1px solid var(--c-line); padding: 0.2rem 0.55rem; color: var(--c-fg); font-size: var(--t-xs); }
+.people__t { font-size: var(--t-l); margin: clamp(3.5rem, 7vw, 5.5rem) 0 1.6rem; }
+.people { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.person__ph { aspect-ratio: 4 / 5; background: var(--c-bg2); border: 1px dashed var(--c-line); display: grid; place-items: center; color: var(--c-muted); font-size: var(--t-s); margin-bottom: 0.9rem; }
+.person__n { font-weight: 700; margin: 0; }
+.person__r { color: var(--c-muted); margin: 0.15rem 0; font-size: var(--t-s); }
+.person__c { font-size: var(--t-xs); color: var(--c-accent); margin: 0; }
+@media (max-width: 1000px) { .voices__list { grid-template-columns: minmax(0, 1fr); } .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } .voices__num, .voices__from { grid-column: 1 / -1; } }

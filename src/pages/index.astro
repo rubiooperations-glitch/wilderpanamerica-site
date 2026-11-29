@@ -24,6 +24,18 @@ const PROOF = [
   ['30% to book', 'The balance is due 30 days before you leave. An official invoice for every booking.'],
   ['Clear rules in writing', 'Cancellation fees, date changes and weather plans, all in our terms.'],
 ];
+// PREVIEW ONLY: placeholder content, to be replaced by real reviews, numbers and photos
+const GROUP = ['Lustrumfiesta', 'Travelfiesta', 'Lava Trails', 'Wilder Cocorná', 'Cascadia'];
+const REVIEWS = [
+  { q: 'Voorbeeldreview. Hier komt de echte tekst van een gast, letterlijk overgenomen en hooguit ingekort met …', who: 'Voornaam, land', via: 'Wilder Cocorná', src: 'Google', trip: 'Waterfall hike, Cocorná' },
+  { q: 'Voorbeeldreview. Bij voorkeur over een vergelijkbare ervaring: een hike, de jungle, een lokale gids, een nacht bij een familie.', who: 'Voornaam, land', via: 'Lava Trails', src: 'Google', trip: 'Volcano trek, Guatemala' },
+  { q: 'Voorbeeldreview. Elke review krijgt een label met het bedrijf en een link naar het origineel, zodat het altijd te controleren is.', who: 'Voornaam, land', via: 'Cascadia', src: 'Airbnb', trip: 'Stay in the Cocorná valley' },
+];
+const PEOPLE = [
+  ['Voornaam', 'Guide in Cocorná', 'Wilder Cocorná'],
+  ['Voornaam', 'Guide in the Guatemalan highlands', 'Lava Trails'],
+  ['Voornaam', 'Plans your trip on WhatsApp', 'Wilder Panamerica'],
+];
 const FAQ = [
   ['Who organises the trips?', 'Wilder Panamerica is a trading name of Rubio Operations S.A.S. (NIT 901.210.081-6), a Colombian company registered as a tour operator (RNT 187226) and based in Medellín. We plan and sell the trips; local guides, lodges and boat operators we have worked with before run them on the ground.'],
   ['How do I pay?', 'You pay a 30% deposit through a secure payment link, by card or bank transfer. Your place is confirmed when we receive it and send you a written confirmation. The rest is due 30 days before departure, and you get an electronic invoice (factura electrónica) for every booking.'],
@@ -109,6 +121,29 @@ const STEPS = [
       </div>
       <figure class="story__b"><img src={start.src.replace("-1600", "-800")} sizes="(max-width: 900px) 50vw, 25vw" width={start.w} height={start.h} alt="The hanging bridge on the way into the Valle de las Cascadas" loading="lazy" /></figure>
       <figure class="story__c"><img src={farm.src.replace("-1600", "-800")} sizes="(max-width: 900px) 50vw, 25vw" width={farm.w} height={farm.h} alt="Breakfast with a farming family in the Cocorná valley" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="voices" id="reviews" aria-labelledby="voices-title">
+    <div class="voices__group wrap">
+      <p class="voices__num"><span class="ph">[aantal]</span> travellers</p>
+      <p class="voices__from">hosted in Latin America since 2016 by the people behind {GROUP.map((g, i) => <><strong>{g}</strong>{i < GROUP.length - 2 ? ', ' : i === GROUP.length - 2 ? ' and ' : '.'}</>)}</p>
+    </div>
+    <div class="wrap">
+      <h2 id="voices-title" data-split="lines">What travellers say about our trips</h2>
+      <p class="voices__note">Reviews from guests of our other companies, on similar trips. Each one links to where it was first posted.</p>
+      <ul class="voices__list">{REVIEWS.map((r) => (
+        <li class="rv">
+          <p class="rv__stars" aria-label="5 out of 5">★★★★★</p>
+          <blockquote class="rv__q">“{r.q}”</blockquote>
+          <p class="rv__who">{r.who}</p>
+          <p class="rv__via"><span class="rv__badge">{r.via}</span> {r.trip} · <a class="inline" href="#reviews">{r.src} review</a></p>
+        </li>))}
+      </ul>
+      <h3 class="people__t">The people behind your trip</h3>
+      <ul class="people">{PEOPLE.map(([n, role, co]) => (
+        <li class="person"><div class="person__ph" aria-hidden="true">foto</div><p class="person__n">{n}</p><p class="person__r">{role}</p><p class="person__c">{co}</p></li>))}
+      </ul>
     </div>
   </section>
 
