@@ -50,7 +50,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.n
       <p class="book__price">{price(t)}</p>
       <p class="book__note">{shared ? 'Per person on a shared departure.' : 'Per person for a private group of four. Two people pay more each, six pay less.'}</p>
       <a class="btn btn--flood btn--full" href={wa(msg)}><span>Book on WhatsApp</span></a>
-      <p class="book__small">We confirm the date with our partners, then send a payment link for the 30% deposit. <a class="inline" href="/terms">Terms and cancellation</a></p>
+      <ul class="book__trust">
+        <li>Registered tour operator in Colombia, RNT 187226</li>
+        <li>30% deposit by secure link, balance 30 days before</li>
+        <li>Official invoice for every booking</li>
+        <li>Route changes on the day if weather makes it unsafe</li>
+      </ul>
+      <p class="book__small">We confirm the date with our partners, then send a payment link for the 30% deposit. <a class="inline" href="/terms">Terms and cancellation</a> · <a class="inline" href="/#faq">FAQ</a></p>
     </aside>
   </div>
   <a class="next" href={`/trips/${wilder.slug}`}>
