@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { terms } from '../data/site';
 ---
-<Base title="Terms and cancellation" description="Booking terms, payments and cancellation policy of Wilder Panamerica.">
+<Base title="Terms and cancellation" description="Booking terms of Wilder Panamerica: a 30% deposit by secure link, the balance 30 days before departure, and our cancellation and refund rules.">
   <div class="legal wrap">
     <article class="legal__body"><h1>Terms and cancellation</h1>
       {terms.map(([h, ps], i) => <section id={`s${i + 1}`}><h2>{h}</h2>{ps.map((p) => p === 'TABLE' ? (

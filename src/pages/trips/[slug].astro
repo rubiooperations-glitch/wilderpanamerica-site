@@ -17,10 +17,13 @@ t.days.forEach(([a, b], n) => {
   if (!a && !b) { if (days.length) days[days.length - 1].lbl = days[days.length - 1].lbl.replace(/^Day (\d+)$/, `Days $1 to ${n + 1}`).replace(/to \d+$/, `to ${n + 1}`); return; }
   days.push({ lbl: `Day ${n + 1}`, a, b });
 });
+let desc = t.short;
+for (const x of [`${t.dur}, starting in ${t.start}.`, 'Private trip with local guides.']) if (desc.length < 120 && (desc + ' ' + x).length <= 158) desc += ' ' + x;
+const nxt = img(wilder.img);
 const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.short, url: `${site.url}/trips/${t.slug}`, image: `${site.url}${hero.src}`,
   provider: { '@type': 'TravelAgency', name: site.name, url: site.url }, ...(t.price ? { offers: { '@type': 'Offer', price: t.price.replace(',', ''), priceCurrency: 'USD' } } : {}) };
 ---
-<Base title={t.name} description={t.short} image={hero.src} ld={ld} preload={hero.src} wild={t.wild}>
+<Base title={t.name} description={desc} image={hero.src} ld={ld} preload={hero.src} wild={t.wild}>
   <section class="th" data-meter data-wild={t.wild}>
     <img class="th__img" src={hero.src} srcset={hero.srcset} sizes="100vw" width={hero.w} height={hero.h} alt={`${t.name}, ${t.region}, ${t.country}`} fetchpriority="high" data-critical data-th-img />
     <div class="th__body wrap">
@@ -60,7 +63,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.n
     </aside>
   </div>
   <a class="next" href={`/trips/${wilder.slug}`}>
-    <img src={img(wilder.img).src} alt="" loading="lazy" width="1600" height="1000" />
+    <img src={nxt.src} srcset={nxt.srcset} sizes="100vw" alt="" loading="lazy" width={nxt.w} height={nxt.h} />
     <span class="next__k">{wilder.wild > t.wild ? 'Want it wilder?' : wilder.wild === t.wild ? 'Just as wild' : 'Start mild again'}</span>
     <span class="next__t">{wilder.name}<span class="next__arrow" aria-hidden="true"></span></span>
   </a>
