@@ -343,3 +343,5 @@ a.ccard:hover .cill{transform:rotate(-4deg) scale(1.06)}
 @media (max-width:1000px){.jcards{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.jcards{grid-template-columns:1fr}.jhero{aspect-ratio:4/3}.day.stage.has{grid-template-columns:1fr}.day.stage img{width:100%;height:160px;order:-1}}
 .route.big{margin-bottom:20px}
+
+.faq{margin-top:24px;border-top:1px solid #DAD6CC}.faqi{border-bottom:1px solid #DAD6CC}.faqi summary{cursor:pointer;padding:18px 32px 18px 0;font-size:18px;font-weight:600;list-style:none;position:relative}.faqi summary::-webkit-details-marker{display:none}.faqi summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:24px;font-weight:400}.faqi[open] summary::after{content:"–"}.faqi p{margin:0 0 20px;max-width:68ch}
